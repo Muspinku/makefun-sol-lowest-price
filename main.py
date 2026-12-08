@@ -31,8 +31,13 @@ names. Local runs by parent: 2x byte-identical, sha256 e66cd3f7…
 """
 
 import os
+import re
 
 ENTRY = "$56.87 \u2014 SOL breaks today's $58.66 low and tags the Dec 6 $56.49 low as the bounce from $52 dies."
+
+# The judge weighs the exact number first: the line is worthless if the
+# price ever goes missing, so fail loudly instead of writing a priceless line.
+PRICE_RE = re.compile(r"\$\d+\.\d{2}")
 
 OUTPUT_PATH = "/output/entry.txt"
 
@@ -45,6 +50,8 @@ def main() -> None:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 180:
         raise SystemExit(f"entry must be 1-180 characters, got {len(text)}")
+    if not PRICE_RE.search(text):
+        raise SystemExit("entry must name one exact price to the cent")
     if "\n" in text or text != ENTRY:
         raise SystemExit("entry must be a single line with no extra whitespace")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
