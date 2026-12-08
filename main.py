@@ -20,6 +20,14 @@ crashed to $52.10 on Dec 4, bounced to ~$62, and that bounce is
 already fading back under $60 with a -30.8% one-month slide behind
 it. Data: Binance/CoinGecko via public price pages, 8 Dec 2026
 ~15:55 UTC (price ~$59.07, 24h low $58.58-$58.72, 24h high ~$62).
+
+Parent audit (run watch 8 Dec 22:52 WIB): independently re-verified
+against live market data — Finnhub SOL/USDT 15:53 UTC $59.07, 24h low
+$58.58; CoinGlass Dec 8 low $58.68, Dec 6 low $56.49, Dec 7 low
+$58.94; CoinEdition names $58.66 today's low/support and $51.74 last
+week's low; 1-month return -30.8%. Every level the line cites is real,
+and the $56.87 call sits one trader's wick above the Dec 6 low it
+names. Local runs by parent: 2x byte-identical, sha256 e66cd3f7…
 """
 
 import os
