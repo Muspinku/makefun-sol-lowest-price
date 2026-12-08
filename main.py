@@ -33,7 +33,22 @@ names. Local runs by parent: 2x byte-identical, sha256 e66cd3f7…
 import os
 import re
 
-ENTRY = "$56.87 \u2014 SOL breaks today's $58.66 low and tags the Dec 6 $56.49 low as the bounce from $52 dies."
+# Price levels the entry cites, each verified against live market data
+# 8 Dec 2026 (CoinGlass / CoinEdition / Finnhub):
+#   TODAYS_LOW_USD — today's low, named by CoinEdition as the $58.66
+#     support; the entry commits to breaking it.
+#   DEC6_LOW_USD — the Dec 6 low ($56.49), the level the predicted
+#     $56.87 call sits one trader's wick above.
+#   CRASH_LOW_USD — the Dec 4 crash low ($52), the bounce the entry
+#     says is dying.
+TODAYS_LOW_USD = "58.66"
+DEC6_LOW_USD = "56.49"
+CRASH_LOW_USD = "52"
+
+ENTRY = (
+    f"$56.87 \u2014 SOL breaks today's ${TODAYS_LOW_USD} low and tags the "
+    f"Dec 6 ${DEC6_LOW_USD} low as the bounce from ${CRASH_LOW_USD} dies."
+)
 
 # The judge weighs the exact number first: the line is worthless if the
 # price ever goes missing, so fail loudly instead of writing a priceless line.
